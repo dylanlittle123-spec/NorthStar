@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northstar | Discover Technology</title>
+<style>
+:root{
+  --forest:#173f32;--forest2:#245644;--sage:#e7eee5;--sage2:#f1f5ef;
+  --cream:#faf7ee;--paper:#fffdf8;--gold:#c4a45d;--ink:#26352e;
+  --muted:#6f7b73;--line:#e4e7de;--shadow:0 12px 32px rgba(28,55,42,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.topbar{background:var(--forest);color:#f9f5e9;padding:17px 5vw;display:flex;align-items:center;justify-content:space-between;gap:20px;position:sticky;top:0;z-index:10;box-shadow:0 4px 18px #10291f33}
+.brand{display:flex;align-items:center;gap:11px;font-family:Georgia,serif;font-size:27px;letter-spacing:.3px;font-weight:700}
+.brand-star{color:#d9bd78;font-size:27px}
+.topnote{font-size:13px;color:#dce7dc}
+.nav{display:flex;gap:7px;flex-wrap:wrap}
+.nav button{border:1px solid #ffffff35;background:transparent;color:#f9f5e9;padding:9px 13px;border-radius:999px;font-size:13px}
+.nav button.active,.nav button:hover{background:#f4efdf;color:var(--forest);border-color:#f4efdf}
+main{max-width:1180px;margin:auto;padding:34px 24px 70px}
+.hero{background:linear-gradient(115deg,#173f32,#285a43);color:#fffaf0;border-radius:25px;padding:38px 40px;display:grid;grid-template-columns:1.4fr .6fr;gap:25px;align-items:center;overflow:hidden;position:relative}
+.eyebrow{color:#dec987;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}
+.hero h1{font-family:Georgia,serif;font-size:clamp(32px,5vw,49px);line-height:1.08;margin:10px 0 12px;font-weight:600}
+.hero p{color:#e1e9df;max-width:610px;line-height:1.65;margin:0}
+.hero-mark{font-size:110px;text-align:center;color:#d9bd78;opacity:.9;text-shadow:0 12px 40px #0c2419}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:35px 0 16px}
+h2{font-family:Georgia,serif;font-size:27px;font-weight:600;margin:0}
+.sub{color:var(--muted);font-size:14px;margin:6px 0 0}
+.category-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.category{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:17px 13px;text-align:left;transition:.18s;box-shadow:0 3px 12px #1c372a08;color:var(--ink)}
+.category:hover,.category.selected{border-color:var(--forest2);transform:translateY(-2px);box-shadow:var(--shadow)}
+.category.selected{background:var(--sage2)}
+.category .emoji{font-size:27px;display:block;margin-bottom:9px}
+.category strong{display:block;font-size:14px}
+.category small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 5px 20px #1c372a07}
+.searchrow{display:flex;gap:10px;margin-top:14px}
+.searchrow input{flex:1;min-width:0}
+input,select,textarea{background:#fff;border:1px solid #dce2d8;border-radius:11px;padding:12px 13px;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--forest2);box-shadow:0 0 0 3px #24564416}
+.primary{background:var(--forest);color:#fffaf0;border:0;border-radius:11px;padding:12px 18px;font-weight:700}
+.primary:hover{background:var(--forest2)}
+.secondary{background:var(--sage2);color:var(--forest);border:1px solid #d9e3d7;border-radius:11px;padding:10px 14px;font-weight:650}
+.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:13px}
+.filters label,.field label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:6px}
+.results-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 12px;color:var(--muted);font-size:13px}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.product{background:var(--paper);border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 4px 15px #1c372a08;display:flex;flex-direction:column}
+.product-art{height:130px;background:linear-gradient(135deg,#e9efe7,#f8f4e8);display:grid;place-items:center;font-size:55px}
+.product-body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.product-kicker{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:#758276;font-weight:800}
+.product h3{margin:0;font-size:17px}
+.product p{font-size:13px;line-height:1.5;color:var(--muted);margin:0}
+.price{font-weight:800;color:var(--forest);font-size:16px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:10px;background:var(--sage2);color:#486252;border-radius:999px;padding:5px 8px}
+.product-actions{display:flex;gap:7px;margin-top:auto;padding-top:8px}
+.product-actions button{font-size:12px;flex:1;padding:9px 8px}
+.agent-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.agent-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 4px 15px #1c372a08}
+.agent-icon{width:42px;height:42px;background:var(--sage);border-radius:13px;display:grid;place-items:center;font-size:21px;margin-bottom:12px}
+.agent-card h3{margin:0 0 6px;font-size:17px}
+.agent-card p{font-size:13px;line-height:1.55;color:var(--muted);margin:0 0 13px}
+.agent-card textarea{width:100%;min-height:76px;resize:vertical;font-size:13px}
+.agent-card .controls{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+.output{margin-top:12px;background:#f4f6f0;border:1px solid #e0e8dc;border-radius:12px;padding:13px;font-size:13px;line-height:1.6;white-space:pre-wrap;display:none}
+.output.show{display:block}
+.compare-select{display:flex;gap:10px;flex-wrap:wrap;margin:13px 0}
+.compare-select select{flex:1;min-width:180px}
+.compare-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}
+.compare-table th,.compare-table td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.compare-table th{color:var(--forest);background:#f3f6f0}
+.empty{padding:30px;text-align:center;color:var(--muted);background:var(--paper);border:1px dashed #cbd6ca;border-radius:16px}
+.hidden{display:none!important}
+.note{font-size:11px;color:var(--muted);line-height:1.5}
+.footer{border-top:1px solid var(--line);padding:22px 5vw;color:var(--muted);font-size:12px;text-align:center}
+.modal-backdrop{position:fixed;inset:0;background:#12251dcc;display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.modal-backdrop.open{display:flex}
+.modal{max-width:620px;width:100%;max-height:85vh;overflow:auto;background:var(--paper);border-radius:20px;padding:24px;box-shadow:0 20px 70px #0004}
+.modal-head{display:flex;justify-content:space-between;align-items:center}
+.close{border:0;background:var(--sage);border-radius:50%;width:34px;height:34px;font-size:18px;color:var(--forest)}
+@media(max-width:850px){.category-grid{grid-template-columns:repeat(3,1fr)}.product-grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-mark{display:none}}
+@media(max-width:600px){.topbar{align-items:flex-start;flex-direction:column}.topnote{display:none}main{padding:22px 14px 50px}.hero{padding:27px 23px}.category-grid{grid-template-columns:repeat(2,1fr)}.product-grid,.agent-grid{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.searchrow{flex-direction:column}.section-head{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <div class="brand"><span class="brand-star">✦</span> Northstar</div>
+    <div class="topnote">Discover technology. Understand what makes it right for you.</div>
+  </div>
+  <nav class="nav" aria-label="Main navigation">
+    <button class="active" data-page="discover">Discover</button>
+    <button data-page="games">Games</button>
+    <button data-page="agents">AI Agents</button>
+    <button data-page="parents">Parent Guide</button>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <div class="eyebrow">A clearer way to explore tech</div>
+      <h1>Find what you love.<br>Explain why it matters.</h1>
+      <p>Explore phones, laptops, gaming PCs, consoles, and games. Northstar helps turn confusing product details into clear information that families can understand together.</p>
+    </div>
+    <div class="hero-mark" aria-hidden="true">✦</div>
+  </section>
+
+  <section id="page-discover">
+    <div class="section-head"><div><h2>Explore technology</h2><p class="sub">Choose a category or search the starter catalog.</p></div></div>
+    <div class="category-grid" id="categoryGrid">
+      <button class="category selected" data-category="All"><span class="emoji">✧</span><strong>All products</strong><small>Browse everything</small></button>
+      <button class="category" data-category="Phones"><span class="emoji">📱</span><strong>Phones</strong><small>Smartphones & models</small></button>
+      <button class="category" data-category="Laptops"><span class="emoji">💻</span><strong>Laptops</strong><small>School & everyday use</small></button>
+      <button class="category" data-category="Gaming PCs"><span class="emoji">🖥️</span><strong>Gaming PCs</strong><small>Desktops & components</small></button>
+      <button class="category" data-category="Consoles"><span class="emoji">🎮</span><strong>Consoles</strong><small>PlayStation, Xbox, Nintendo</small></button>
+    </div>
+    <div class="panel" style="margin-top:18px">
+      <strong>Search the catalog</strong>
+      <div class="searchrow">
+        <input id="productSearch" type="search" placeholder="Try “MacBook”, “PlayStation”, or “Samsung”">
+        <button class="primary" id="searchBtn">Search</button>
+      </div>
+      <div class="note" style="margin-top:8px">This starter version searches its built-in sample catalog. Live retailer prices and a larger product database would require a connected data provider.</div>
+    </div>
+    <div class="results-meta"><span id="resultCount">Showing all starter products</span><span>Sample catalog · not live inventory</span></div>
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <section id="page-games" class="hidden">
+    <div class="section-head"><div><h2>Find your next game</h2><p class="sub">Filter by platform, genre, age rating, or keywords.</p></div></div>
+    <div class="panel">
+      <div class="filters">
+        <div class="field"><label for="platform">Platform</label><select id="platform"><option value="">Any platform</option><option>Nintendo Switch</option><option>Nintendo Switch 2</option><option>PlayStation 5</option><option>Xbox Series X/S</option><option>PC</option></select></div>
+        <div class="field"><label for="genre">Genre</label><select id="genre"><option value="">Any genre</option><option>Adventure</option><option>Action</option><option>RPG</option><option>Sports</option><option>Racing</option><option>Platformer</option><option>Sandbox</option><option>Party</option></select></div>
+        <div class="field"><label for="rating">ESRB rating</label><select id="rating"><option value="">Any rating</option><option value="E">Everyone</option><option value="E10+">Everyone 10+</option><option value="T">Teen</option><option value="M">Mature 17+</option></select></div>
+        <div class="field"><label for="gameKeywords">Keywords</label><input id="gameKeywords" placeholder="e.g. open world"></div>
+      </div>
+      <div style="display:flex;gap:9px;margin-top:15px"><button class="primary" id="gameSearch">Find games</button><button class="secondary" id="clearGames">Clear filters</button></div>
+    </div>
+    <div class="results-meta"><span id="gameCount">Browse sample games</span><span>Ratings shown for awareness</span></div>
+    <div class="product-grid" id="gameGrid"></div>
+    <p class="note" style="margin-top:14px">ESRB ratings are included as guidance. Parents and guardians should review a game's rating, content descriptors, and suitability before choosing it.</p>
+  </section>
+
+  <section id="page-agents" class="hidden">
+    <div class="section-head"><div><h2>Meet your Northstar agents</h2><p class="sub">Specialized helpers for finding, understanding, and explaining technology.</p></div></div>
+    <div class="panel" style="margin-bottom:16px">
+      <strong>What is an AI agent?</strong>
+      <p class="sub" style="line-height:1.65">An AI agent is a software assistant that can work toward a goal by taking steps—such as searching a catalog, comparing specifications, or preparing an explanation. In this starter prototype, the agents below demonstrate the intended workflows using sample data. They are not connected to a live AI model or retailer database yet.</p>
+    </div>
+    <div class="agent-grid">
+      <article class="agent-card">
+        <div class="agent-icon">🔎</div><h3>Product Finder Agent</h3>
+        <p>Describe what you're looking for. The agent searches Northstar's sample catalog and suggests matching products.</p>
+        <textarea id="finderInput" placeholder="Example: I want a laptop for school and light gaming."></textarea>
+        <div class="controls"><button class="primary" id="runFinder">Find products</button></div><div class="output" id="finderOutput"></div>
+      </article>
+      <article class="agent-card">
+        <div class="agent-icon">⚖️</div><h3>Product Comparison Agent</h3>
+        <p>Choose two products to see their differences in a simple, parent-friendly comparison.</p>
+        <div class="compare-select"><select id="compareA"></select><select id="compareB"></select></div>
+        <div class="controls"><button class="primary" id="runCompare">Compare products</button></div><div class="output" id="compareOutput"></div>
+      </article>
+      <article class="agent-card">
+        <div class="agent-icon">✨</div><h3>Recommendation Agent</h3>
+        <p>Share your intended use and approximate budget. The agent identifies options worth exploring.</p>
+        <textarea id="recommendInput" placeholder="Example: A computer for homework, creative projects, and some gaming. Around $900."></textarea>
+        <div class="controls"><button class="primary" id="runRecommend">Get recommendations</button></div><div class="output" id="recommendOutput"></div>
+      </article>
+      <article class="agent-card">
+        <div class="agent-icon">📄</div><h3>Parent Presentation Agent</h3>
+        <p>Turn a product choice into a clear explanation for parents, including what it is, what it costs, and what to consider.</p>
+        <select id="presentationProduct" style="width:100%;margin-bottom:9px"></select>
+        <textarea id="presentationReason" placeholder="What would you use it for? Why does it interest you?"></textarea>
+        <div class="controls"><button class="primary" id="runPresentation">Create explanation</button><button class="secondary" id="printPresentation">Print</button></div>
+        <div class="output" id="presentationOutput"></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="page-parents" class="hidden">
+    <div class="section-head"><div><h2>A guide for parents</h2><p class="sub">The goal is clarity—not pressure to purchase.</p></div></div>
+    <div class="panel">
+      <h3 style="margin-top:0;font-family:Georgia,serif">Understand the exact product</h3>
+      <p class="sub" style="line-height:1.7">Technology names and specifications can be confusing. Northstar is designed to help children explain the exact model they are interested in, what they would use it for, and which features matter to them.</p>
+      <h3 style="font-family:Georgia,serif">What a good product explanation includes</h3>
+      <ul style="color:var(--muted);line-height:1.9;font-size:14px">
+        <li>The exact brand, model, and configuration.</li>
+        <li>What the product is used for.</li>
+        <li>Which features matter and why.</li>
+        <li>Approximate cost and possible alternatives.</li>
+        <li>Questions about compatibility, safety, and ongoing costs.</li>
+      </ul>
+      <div class="note">Northstar is an information and discovery tool. It does not sell products, process payments, or guarantee prices or availability. Families should verify details with the retailer before making a decision.</div>
+    </div>
+  </section>
+</main>
+<footer class="footer">✦ Northstar · Discover technology with confidence · A family-friendly product discovery prototype</footer>
+
+<div class="modal-backdrop" id="detailModal">
+  <div class="modal">
+    <div class="modal-head"><h2 id="modalTitle">Product details</h2><button class="close" id="closeModal" aria-label="Close">×</button></div>
+    <div id="modalContent"></div>
+  </div>
+</div>
+<script>
+const products = [
+ {id:"iphone-16",name:"iPhone 16",brand:"Apple",category:"Phones",price:799,emoji:"📱",description:"A mainstream iPhone with a high-quality camera, modern performance, and access to Apple's app ecosystem.",specs:"6.1-inch display · A18 chip · Multiple storage options",best:"Everyday use, photos, apps, and communication"},
+ {id:"galaxy-s25",name:"Samsung Galaxy S25",brand:"Samsung",category:"Phones",price:799,emoji:"📱",description:"A compact Android flagship with a bright display, versatile cameras, and Galaxy AI features.",specs:"6.2-inch display · Snapdragon 8 Elite · Android",best:"Android fans, photography, and everyday multitasking"},
+ {id:"pixel-10",name:"Google Pixel 10",brand:"Google",category:"Phones",price:799,emoji:"📱",description:"A Google phone focused on helpful software features, photography, and a clean Android experience.",specs:"Google Tensor platform · Android · Multiple storage options",best:"Photography and Google services"},
+ {id:"macbook-air",name:"MacBook Air",brand:"Apple",category:"Laptops",price:999,emoji:"💻",description:"A lightweight laptop suited to schoolwork, browsing, creative tasks, and everyday productivity.",specs:"Apple silicon · Lightweight design · macOS",best:"School, writing, browsing, and creative work"},
+ {id:"surface-laptop",name:"Surface Laptop",brand:"Microsoft",category:"Laptops",price:999,emoji:"💻",description:"A Windows laptop with a premium design, touchscreen options on select models, and Microsoft ecosystem integration.",specs:"Windows · Touchscreen options · Multiple configurations",best:"School, productivity, and Windows applications"},
+ {id:"chromebook-plus",name:"Chromebook Plus",brand:"Various brands",category:"Laptops",price:399,emoji:"💻",description:"A more affordable laptop category designed around ChromeOS and web-based apps.",specs:"ChromeOS · Brand-dependent processor, memory, and storage",best:"Web-based schoolwork and everyday browsing"},
+ {id:"gaming-desktop",name:"Prebuilt Gaming Desktop",brand:"Various brands",category:"Gaming PCs",price:1099,emoji:"🖥️",description:"A desktop gaming computer. Exact performance depends on the processor, graphics card, memory, and cooling.",specs:"Check GPU, CPU, RAM, storage, and power supply on each listing",best:"PC gaming, streaming, and upgrade flexibility"},
+ {id:"ps5",name:"PlayStation 5",brand:"Sony",category:"Consoles",price:499,emoji:"🎮",description:"A home console with a large game library, fast loading, and PlayStation exclusives.",specs:"PlayStation platform · Digital and disc models vary",best:"Console gaming and PlayStation titles"},
+ {id:"switch2",name:"Nintendo Switch 2",brand:"Nintendo",category:"Consoles",price:449,emoji:"🎮",description:"Nintendo's hybrid console for playing on a TV or in handheld mode, with compatible game options.",specs:"Hybrid handheld/home console · Check game compatibility",best:"Nintendo games and portable play"},
+ {id:"xbox-series-x",name:"Xbox Series X",brand:"Microsoft",category:"Consoles",price:499,emoji:"🎮",description:"A powerful Xbox console with access to the Xbox game ecosystem and backward compatibility for many titles.",specs:"Xbox platform · Digital and disc options vary",best:"Xbox games and cross-platform multiplayer"}
+];
+const games = [
+ {id:"mario-wonder",name:"Super Mario Bros. Wonder",platforms:["Nintendo Switch","Nintendo Switch 2"],genre:"Platformer",rating:"E",price:59.99,emoji:"🌼",description:"A colorful side-scrolling platform game with creative levels and cooperative play."},
+ {id:"zelda-echoes",name:"The Legend of Zelda: Echoes of Wisdom",platforms:["Nintendo Switch","Nintendo Switch 2"],genre:"Adventure",rating:"E",price:59.99,emoji:"🗡️",description:"An adventure game where players solve puzzles and explore using copied objects and creatures."},
+ {id:"mario-kart",name:"Mario Kart World",platforms:["Nintendo Switch 2"],genre:"Racing",rating:"E",price:79.99,emoji:"🏎️",description:"A kart racing game featuring courses, characters, and multiplayer racing."},
+ {id:"minecraft",name:"Minecraft",platforms:["Nintendo Switch","Nintendo Switch 2","PlayStation 5","Xbox Series X/S","PC"],genre:"Sandbox",rating:"E10+",price:29.99,emoji:"⛏️",description:"A sandbox game focused on building, exploration, creativity, and survival."},
+ {id:"pokemon-scarlet",name:"Pokémon Scarlet",platforms:["Nintendo Switch","Nintendo Switch 2"],genre:"RPG",rating:"E",price:59.99,emoji:"⚡",description:"A role-playing adventure about exploring a region, collecting Pokémon, and battling."},
+ {id:"astro-bot",name:"Astro Bot",platforms:["PlayStation 5"],genre:"Platformer",rating:"E10+",price:59.99,emoji:"🤖",description:"A colorful 3D platform adventure with creative worlds and playful challenges."},
+ {id:"spider-man",name:"Marvel's Spider-Man 2",platforms:["PlayStation 5","PC"],genre:"Action",rating:"T",price:69.99,emoji:"🕸️",description:"An action adventure featuring superhero traversal and combat. Review content descriptors."},
+ {id:"fc",name:"EA SPORTS FC",platforms:["PlayStation 5","Xbox Series X/S","PC"],genre:"Sports",rating:"E",price:69.99,emoji:"⚽",description:"A football simulation featuring teams, players, and multiple game modes."},
+ {id:"forza",name:"Forza Horizon 5",platforms:["Xbox Series X/S","PC","PlayStation 5"],genre:"Racing",rating:"E",price:59.99,emoji:"🏁",description:"An open-world racing game with cars, events, and exploration."},
+ {id:"zelda-tears",name:"The Legend of Zelda: Tears of the Kingdom",platforms:["Nintendo Switch","Nintendo Switch 2"],genre:"Adventure",rating:"E10+",price:69.99,emoji:"🧩",description:"An expansive adventure with exploration, puzzles, and creative building."}
+];
+let activeCategory="All";
+const money=n=>"$"+n.toFixed(2);
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function productCard(p){return `<article class="product"><div class="product-art">${p.emoji}</div><div class="product-body"><div class="product-kicker">${p.category} · ${escapeHTML(p.brand)}</div><h3>${escapeHTML(p.name)}</h3><p>${escapeHTML(p.description)}</p><div class="price">Approx. ${money(p.price)}</div><div class="chips"><span class="chip">${escapeHTML(p.specs.split("·")[0].trim())}</span></div><div class="product-actions"><button class="secondary" onclick="showProduct('${p.id}')">View details</button><button class="secondary" onclick="useForAgent('${p.id}')">Use with agent</button></div></div></article>`}
+function renderProducts(){
+ const q=document.getElementById("productSearch").value.toLowerCase().trim();
+ const list=products.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&(!q||[p.name,p.brand,p.category,p.description,p.specs].join(" ").toLowerCase().includes(q)));
+ document.getElementById("productGrid").innerHTML=list.length?list.map(productCard).join(""):`<div class="empty" style="grid-column:1/-1">No matching products in this starter catalog. Try another search or category.</div>`;
+ document.getElementById("resultCount").textContent=`${list.length} product${list.length===1?"":"s"} found`;
+}
+function gameCard(g){return `<article class="product"><div class="product-art">${g.emoji}</div><div class="product-body"><div class="product-kicker">${escapeHTML(g.genre)} · ESRB ${g.rating}</div><h3>${escapeHTML(g.name)}</h3><p>${escapeHTML(g.description)}</p><div class="chips">${g.platforms.map(p=>`<span class="chip">${escapeHTML(p)}</span>`).join("")}</div><div class="price">Approx. ${money(g.price)}</div><div class="product-actions"><button class="secondary" onclick="showGame('${g.id}')">Game details</button><button class="secondary" onclick="sendGameToPresentation('${g.id}')">Explain to parent</button></div></div></article>`}
+function renderGames(){
+ const platform=document.getElementById("platform").value,genre=document.getElementById("genre").value,rating=document.getElementById("rating").value,q=document.getElementById("gameKeywords").value.toLowerCase().trim();
+ const list=games.filter(g=>(!platform||g.platforms.includes(platform))&&(!genre||g.genre===genre)&&(!rating||g.rating===rating)&&(!q||[g.name,g.description,g.genre,g.platforms.join(" ")].join(" ").toLowerCase().includes(q)));
+ document.getElementById("gameGrid").innerHTML=list.length?list.map(gameCard).join(""):`<div class="empty" style="grid-column:1/-1">No sample games match those filters. Try widening your search.</div>`;
+ document.getElementById("gameCount").textContent=`${list.length} game${list.length===1?"":"s"} match your filters`;
+}
+function showProduct(id){const p=products.find(x=>x.id===id);document.getElementById("modalTitle").textContent=p.name;document.getElementById("modalContent").innerHTML=`<div style="font-size:55px;text-align:center;padding:20px">${p.emoji}</div><p>${escapeHTML(p.description)}</p><p><b>Brand:</b> ${escapeHTML(p.brand)}<br><b>Category:</b> ${p.category}<br><b>Approximate sample price:</b> ${money(p.price)}<br><b>Key details:</b> ${escapeHTML(p.specs)}<br><b>Common use:</b> ${escapeHTML(p.best)}</p><p class="note">This is starter catalog information, not a live product listing. Confirm the exact model, configuration, price, and availability with the manufacturer or retailer.</p>`;document.getElementById("detailModal").classList.add("open")}
+function showGame(id){const g=games.find(x=>x.id===id);document.getElementById("modalTitle").textContent=g.name;document.getElementById("modalContent").innerHTML=`<div style="font-size:55px;text-align:center;padding:20px">${g.emoji}</div><p>${escapeHTML(g.description)}</p><p><b>Platforms:</b> ${g.platforms.map(escapeHTML).join(", ")}<br><b>Genre:</b> ${g.genre}<br><b>ESRB rating:</b> ${g.rating}<br><b>Sample price:</b> ${money(g.price)}</p><p class="note">Check the current edition, platform compatibility, store price, and official ESRB content descriptors before deciding if a game is suitable.</p>`;document.getElementById("detailModal").classList.add("open")}
+function useForAgent(id){const p=products.find(x=>x.id===id);document.querySelector('[data-page="agents"]').click();document.getElementById("presentationProduct").value=p.id;document.getElementById("presentationReason").focus()}
+function sendGameToPresentation(id){const g=games.find(x=>x.id===id);document.querySelector('[data-page="agents"]').click();document.getElementById("presentationProduct").value="game:"+g.id;document.getElementById("presentationReason").value="I am interested in this game because ";document.getElementById("presentationReason").focus()}
+function fillSelects(){
+ const opts=products.map(p=>`<option value="${p.id}">${escapeHTML(p.name)}</option>`).join("");
+ document.getElementById("compareA").innerHTML=opts;document.getElementById("compareB").innerHTML=opts;document.getElementById("compareB").selectedIndex=1;
+ document.getElementById("presentationProduct").innerHTML='<optgroup label="Electronics">'+products.map(p=>`<option value="${p.id}">${escapeHTML(p.name)}</option>`).join("")+'</optgroup><optgroup label="Games">'+games.map(g=>`<option value="game:${g.id}">${escapeHTML(g.name)}</option>`).join("")+'</optgroup>';
+}
+function output(id,html){const el=document.getElementById(id);el.innerHTML=html;el.classList.add("show")}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));["discover","games","agents","parents"].forEach(p=>document.getElementById("page-"+p).classList.toggle("hidden",p!==b.dataset.page));window.scrollTo({top:0,behavior:"smooth"})}));
+document.querySelectorAll(".category").forEach(b=>b.addEventListener("click",()=>{activeCategory=b.dataset.category;document.querySelectorAll(".category").forEach(x=>x.classList.toggle("selected",x===b));renderProducts()}));
+document.getElementById("searchBtn").addEventListener("click",renderProducts);document.getElementById("productSearch").addEventListener("keydown",e=>{if(e.key==="Enter")renderProducts()});
+document.getElementById("gameSearch").addEventListener("click",renderGames);document.getElementById("clearGames").addEventListener("click",()=>{["platform","genre","rating","gameKeywords"].forEach(id=>document.getElementById(id).value="");renderGames()});
+document.getElementById("closeModal").addEventListener("click",()=>document.getElementById("detailModal").classList.remove("open"));document.getElementById("detailModal").addEventListener("click",e=>{if(e.target.id==="detailModal")e.currentTarget.classList.remove("open")});
+document.getElementById("runFinder").addEventListener("click",()=>{
+ const q=document.getElementById("finderInput").value.toLowerCase();if(!q.trim()){output("finderOutput","Tell the agent what kind of product you are looking for.");return}
+ const hits=products.filter(p=>(q.includes("phone")||q.includes("iphone")||q.includes("android")?p.category==="Phones":q.includes("laptop")||q.includes("school")?p.category==="Laptops":q.includes("gaming pc")||q.includes("desktop")||q.includes("computer")?["Laptops","Gaming PCs"].includes(p.category):q.includes("console")||q.includes("playstation")||q.includes("xbox")||q.includes("switch")?p.category==="Consoles":true)||[p.name,p.brand,p.description].join(" ").toLowerCase().split(" ").some(w=>w.length>4&&q.includes(w)));
+ const unique=[...new Map(hits.map(p=>[p.id,p])).values()].slice(0,5);
+ output("finderOutput",unique.length?`Based on your description, explore these matches:\n\n${unique.map(p=>`• ${p.name} — approx. ${money(p.price)}\n  ${p.best}`).join("\n\n")}\n\nThese are starter-catalog matches, not personalized live recommendations. Compare exact configurations before choosing.`:"I couldn't find a close match in the starter catalog. Try a category such as phone, laptop, gaming PC, or console.");
+});
+document.getElementById("runCompare").addEventListener("click",()=>{
+ const a=products.find(p=>p.id===document.getElementById("compareA").value),b=products.find(p=>p.id===document.getElementById("compareB").value);if(a.id===b.id){output("compareOutput","Choose two different products to compare.");return}
+ output("compareOutput",`QUICK COMPARISON\n\n${a.name}\nCategory: ${a.category}\nApprox. sample price: ${money(a.price)}\nKey details: ${a.specs}\nBest suited for: ${a.best}\n\n${b.name}\nCategory: ${b.category}\nApprox. sample price: ${money(b.price)}\nKey details: ${b.specs}\nBest suited for: ${b.best}\n\nPRICE DIFFERENCE\n${a.price===b.price?"Both have the same sample price.":`${a.name} is ${money(Math.abs(a.price-b.price))} ${a.price>b.price?"more":"less"} than ${b.name}.`}\n\nWHAT TO CHECK\nCompare exact configurations, warranty, compatibility, software support, and current retailer prices. The better choice depends on how the product will be used.`);
+});
+document.getElementById("runRecommend").addEventListener("click",()=>{
+ const q=document.getElementById("recommendInput").value.toLowerCase();if(!q.trim()){output("recommendOutput","Describe what you need and, if you have one, your approximate budget.");return}
+ const budgetMatch=q.match(/(?:under|around|about|budget(?: of)?|less than)\s*\$?([\d,]+)/);const budget=budgetMatch?Number(budgetMatch[1].replace(",","")):null;
+ let list=products.filter(p=>!budget||p.price<=budget);
+ if(/school|homework|study|writing/.test(q))list=list.filter(p=>p.category==="Laptops");
+ else if(/game|gaming|pc|computer/.test(q))list=list.filter(p=>["Gaming PCs","Laptops","Consoles"].includes(p.category));
+ else if(/phone|camera|mobile/.test(q))list=list.filter(p=>p.category==="Phones");
+ if(!list.length)list=products.filter(p=>!budget||p.price<=budget).slice(0,4);
+ output("recommendOutput",list.length?`OPTIONS TO EXPLORE\n\n${list.slice(0,4).map(p=>`• ${p.name} — approx. ${money(p.price)}\n  ${p.description}`).join("\n\n")}\n\nThis is a basic rule-based demo, not an AI-powered assessment. Check whether the listed products meet your needs and compare current prices.`:"No sample products fit that budget. Consider broadening the budget or exploring alternatives.");
+});
+document.getElementById("runPresentation").addEventListener("click",()=>{
+ const val=document.getElementById("presentationProduct").value,reason=document.getElementById("presentationReason").value.trim();let name,desc,price,details;
+ if(val.startsWith("game:")){const g=games.find(x=>x.id===val.slice(5));name=g.name;desc=g.description;price=money(g.price);details=`Platform: ${g.platforms.join(", ")}\nGenre: ${g.genre}\nESRB rating: ${g.rating}`;}
+ else{const p=products.find(x=>x.id===val);name=p.name;desc=p.description;price=money(p.price);details=`Category: ${p.category}\nBrand: ${p.brand}\nKey details: ${p.specs}\nCommon use: ${p.best}`;}
+ const text=`NORTHSTAR — PRODUCT EXPLANATION\n\nProduct: ${name}\nApproximate sample price: ${price}\n\nWHAT IT IS\n${desc}\n\nIMPORTANT DETAILS\n${details}\n\nWHY I'M INTERESTED\n${reason||"I would like to explain how I would use this product and why it interests me."}\n\nTHINGS OUR FAMILY CAN CHECK\n• Current price and availability\n• Exact model, version, and configuration\n• Warranty, compatibility, and any additional costs\n• Whether this is a good fit for our family's needs and budget\n\nThis explanation is for discussion, not a purchase request or obligation. Prices and product details should be verified with the retailer or manufacturer.`;
+ output("presentationOutput",escapeHTML(text));window.currentPresentation=text;
+});
+document.getElementById("printPresentation").addEventListener("click",()=>{
+ if(!window.currentPresentation){alert("Create a product explanation first.");return}
+ const w=window.open("","_blank");if(!w){alert("Please allow pop-ups to print your explanation.");return}
+ w.document.write(`<html><head><title>Northstar Product Explanation</title><style>body{font:15px Arial,sans-serif;max-width:760px;margin:50px auto;line-height:1.65;color:#26352e}h1{font-family:Georgia,serif;color:#173f32}pre{white-space:pre-wrap;font:15px Arial,sans-serif}</style></head><body><h1>✦ Northstar</h1><pre>${escapeHTML(window.currentPresentation)}</pre></body></html>`);w.document.close();w.focus();w.print();
+});
+fillSelects();renderProducts();renderGames();
+</script>
+</body>
+</html>
